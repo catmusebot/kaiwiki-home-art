@@ -1,0 +1,56 @@
+.kaiwiki-home-art {
+  --kaiwiki-art-bg: #fffcf0;
+  --kaiwiki-art-bg-soft: #f2f0e5;
+  --kaiwiki-art-border: #e6e4d9;
+  --kaiwiki-art-dot: #24837b;
+  --kaiwiki-art-line: #6f6e69;
+  --kaiwiki-art-warm: #ad8301;
+  --kaiwiki-art-quiet: #cecdc3;
+  --kaiwiki-art-ink: #100f0f;
+
+  box-sizing: border-box;
+  width: 100%;
+  height: clamp(7.5rem, 15vw, 10.5rem);
+  margin: 0.75rem 0 1.75rem;
+  border: 1px solid var(--kaiwiki-art-border);
+  border-radius: 4px;
+  background: var(--kaiwiki-art-bg);
+  overflow: hidden;
+  position: relative;
+  box-shadow:
+    inset 0 0 0 1px color-mix(in srgb, var(--kaiwiki-art-bg) 66%, transparent),
+    inset 0 18px 42px color-mix(in srgb, var(--kaiwiki-art-bg-soft) 54%, transparent);
+}
+
+.kaiwiki-home-art::after {
+  content: "";
+  pointer-events: none;
+  position: absolute;
+  inset: 0;
+  border: 1px solid color-mix(in srgb, var(--kaiwiki-art-border) 62%, transparent);
+}
+
+.kaiwiki-home-art > canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+  image-rendering: crisp-edges;
+}
+
+:root[saved-theme="dark"] .kaiwiki-home-art {
+  --kaiwiki-art-bg: #100f0f;
+  --kaiwiki-art-bg-soft: #1c1b1a;
+  --kaiwiki-art-border: #343331;
+  --kaiwiki-art-dot: #3aa99f;
+  --kaiwiki-art-line: #878580;
+  --kaiwiki-art-warm: #d0a215;
+  --kaiwiki-art-quiet: #403e3c;
+  --kaiwiki-art-ink: #cecdc3;
+}
+
+@media all and (max-width: 800px) {
+  .kaiwiki-home-art {
+    height: 6.75rem;
+    margin-top: 0.4rem;
+  }
+}
